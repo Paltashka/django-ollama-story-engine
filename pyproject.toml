@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-olama-stories"
+version = "0.1.0"
+description = "Django + Ollama text adventure"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "Django>=5.0",
+    "djangorestframework>=3.14",
+    "python-dotenv>=1.0",
+    "psycopg2-binary>=2.9.9",
+    "celery>=5.3",
+    "redis>=5.0",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.1"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["config*", "stories*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint.isort]
+known-first-party = ["config", "stories"]
